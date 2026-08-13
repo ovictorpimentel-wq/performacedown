@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Performance Pro - Oferta Exclusiva</title>
+    <meta name="description" content="Oferta exclusiva: R$ 50 de desconto no Performance Pro. Garanta sua transformação agora!" />
+    <meta name="author" content="Performance Pro" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="stylesheet" href="/kiwify-custom.css">
+
+    <meta property="og:title" content="Performance Pro - Oferta Exclusiva" />
+    <meta property="og:description" content="Oferta exclusiva: R$ 50 de desconto no Performance Pro. Garanta sua transformação agora!" />
+    <meta property="og:type" content="website" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    
+    <!-- Container da Kiwify oculto - apenas para funcionalidade -->
+    <div style="display: none;" id="kiwify-upsell-GJppeil" data-upsell-url="" data-downsell-url="">
+      <button id="kiwify-upsell-trigger-GJppeil">Aceitar</button>
+      <div id="kiwify-upsell-cancel-trigger-GJppeil">Recusar</div>
+    </div>
+    
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <script src="https://snippets.kiwify.com/upsell/upsell.min.js"></script>
+    
+    <script>
+      function interceptButtonClicks() {
+        const allElements = document.querySelectorAll('*');
+        
+        allElements.forEach((element) => {
+          const text = element.textContent?.trim();
+          if (!text) return;
+          
+          const textUpper = text.toUpperCase();
+          
+          // Intercepta clique do botão "QUERO MEU DESCONTO DE R$ 50 AGORA!"
+          if (textUpper.includes('QUERO MEU DESCONTO') && 
+              textUpper.includes('R$ 50') &&
+              element.tagName === 'BUTTON') {
+            
+            // Remove listeners antigos para evitar duplicação
+            element.removeEventListener('click', handleAcceptClick);
+            
+            // Adiciona novo listener
+            element.addEventListener('click', handleAcceptClick);
+            console.log('✅ Interceptor adicionado ao botão ACEITAR');
+          }
+          
+          // Intercepta clique do link "Não, obrigado..." - APENAS se for DIV
+          if ((text.includes('Não, obrigado') || text.includes('Abro mão do desconto')) &&
+              element.tagName === 'DIV') {
+            
+            // Remove listeners antigos para evitar duplicação
+            element.removeEventListener('click', handleRejectClick);
+            
+            // Adiciona novo listener
+            element.addEventListener('click', handleRejectClick);
+            console.log('✅ Interceptor adicionado ao link RECUSAR');
+          }
+        });
+      }
+      
+      function handleAcceptClick(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        console.log('🎯 Clique interceptado - ACEITAR oferta');
+        
+        // Aciona o botão Kiwify oculto
+        const kiwifyButton = document.getElementById('kiwify-upsell-trigger-GJppeil');
+        if (kiwifyButton) {
+          kiwifyButton.click();
+          console.log('✅ Botão Kiwify ACEITAR acionado');
+        } else {
+          console.log('❌ Botão Kiwify ACEITAR não encontrado');
+        }
+      }
+      
+      function handleRejectClick(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        console.log('🎯 Clique interceptado - RECUSAR oferta');
+        
+        // Aciona o link Kiwify oculto
+        const kiwifyLink = document.getElementById('kiwify-upsell-cancel-trigger-GJppeil');
+        if (kiwifyLink) {
+          kiwifyLink.click();
+          console.log('✅ Link Kiwify RECUSAR acionado');
+        } else {
+          console.log('❌ Link Kiwify RECUSAR não encontrado');
+        }
+      }
+      
+      // Executa quando a página carrega
+      function initInterceptors() {
+        setTimeout(interceptButtonClicks, 1000);
+        setTimeout(interceptButtonClicks, 2000);
+        setTimeout(interceptButtonClicks, 3000);
+        setTimeout(interceptButtonClicks, 4000);
+      }
+      
+      // Observer para adicionar interceptors quando há mudanças no DOM
+      const observer = new MutationObserver(() => {
+        setTimeout(interceptButtonClicks, 500);
+      });
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initInterceptors);
+      } else {
+        initInterceptors();
+      }
+      
+      setTimeout(() => {
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true
+        });
+      }, 1000);
+      
+      console.log('🚀 Sistema de interceptação de cliques inicializado');
+    </script>
+  </body>
+</html>
